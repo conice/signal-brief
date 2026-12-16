@@ -154,7 +154,7 @@ jobs:
         run: python3 brief_runner/push_webhook.py --dry-run --data dist/data/latest.json
 
       - name: Optional Telegram Breaking Multi-Source Alert
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'push'
         env:
           TZ: Asia/Shanghai
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -184,7 +184,7 @@ jobs:
           key: signal-brief-state-${{ github.run_id }}
 
       - name: Optional 08:30 Morning Push (Telegram Text + MP3 Audio / Feishu / WeCom)
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'push'
         env:
           TZ: Asia/Shanghai
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
