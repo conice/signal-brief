@@ -1,8 +1,9 @@
 name: Build & Deploy Signal Brief
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
+  # 已关闭每 30 分钟自动触发，仅保留手动触发；恢复时取消下面两行注释即可
+  # schedule:
+  #   - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
